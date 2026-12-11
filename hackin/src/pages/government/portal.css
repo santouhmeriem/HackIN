@@ -89,7 +89,18 @@
 .between { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .tiny { font-size: 11px; margin-top: 12px; }
 .map-row { display: grid; grid-template-columns: 1fr 120px; gap: 14px; margin-top: 14px; }
-.map-box { background: #eef1dd; border-radius: 10px; padding: 10px; display: grid; place-items: center; }
+.map-box { min-height: 270px; background: radial-gradient(circle at 50% 45%, #f8f9f2, #eef1dd); border: 1px solid #e6e9d8; border-radius: 12px; padding: 10px; display: grid; place-items: center; }
+.algeria-map { display: block; width: min(100%, 270px); height: auto; overflow: visible; }
+.algeria-outline { fill: #dce8c3; stroke: #82964f; stroke-width: 1.5; stroke-linejoin: round; }
+.map-marker { transition: filter .18s ease; }
+.map-marker .marker-halo { opacity: .16; }
+.map-marker .marker-ring { stroke: #fff; stroke-width: 2; }
+.map-marker .marker-core { fill: #fff; }
+.map-marker.surplus .marker-halo, .map-marker.surplus .marker-ring { fill: #769321; }
+.map-marker.near .marker-halo, .map-marker.near .marker-ring { fill: #c88918; }
+.map-marker.short .marker-halo, .map-marker.short .marker-ring { fill: #b44850; }
+.map-marker.selected { filter: drop-shadow(0 2px 3px rgba(31, 38, 17, .35)); }
+.map-marker.selected .marker-ring { stroke: #263514; stroke-width: 2.5; }
 .region-list { display: flex; flex-direction: column; gap: 8px; }
 .region { display: grid; grid-template-columns: 1fr auto; text-align: left; border: 0; border-radius: 8px; padding: 10px 12px; background: #f5f6ec; font: 13px Inter, sans-serif; cursor: pointer; }
 .region small { grid-column: 1 / 3; color: #7a7a6a; font-size: 10px; }

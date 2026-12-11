@@ -9,6 +9,12 @@ const stats = [
   ["Exportable surplus", "3,800 t", "After demand and reserves", "⇄"],
 ];
 const cls = (r) => (r.label === "Shortage" ? "short" : r.label === "Near target" ? "near" : "surplus");
+const regionPoints = {
+  West: [102.1, 31.6],
+  Centre: [142.6, 18.5],
+  East: [181.5, 23.3],
+  South: [169.5, 191.7],
+};
 
 export default function ManagerOverview() {
   const [sel, setSel] = useState(null);
@@ -37,12 +43,21 @@ export default function ManagerOverview() {
           <div className="between"><div><h2>Regional balance</h2><p className="muted">Domestic demand coverage by region</p></div><span className="pill">● 4 regions</span></div>
           <div className="map-row">
             <div className="map-box">
-              {/* Placeholder outline: replace with a real Algeria SVG if you have one. */}
-              <svg viewBox="0 0 360 200">
-                <path d="M70 60 L120 40 L200 34 L260 44 L292 70 L284 104 L338 128 L322 162 L262 176 L196 166 L128 150 L44 132 Z"
-                  fill="#dbe8bf" stroke="#9db36a" strokeWidth="1.5" strokeDasharray="4 3" />
-                <circle cx="130" cy="62" r="6" fill="#8fa632" /><circle cx="176" cy="58" r="6" fill="#365203" /><circle cx="228" cy="60" r="6" fill="#8fa632" />
-                <circle cx="176" cy="118" r="6" fill="#9a5a05" />
+              <svg className="algeria-map" viewBox="0 0 254 252" role="img" aria-labelledby="algeria-map-title algeria-map-desc">
+                <title id="algeria-map-title">Regional supply coverage across Algeria</title>
+                <desc id="algeria-map-desc">Map of Algeria with regional markers for West, Centre, East and South.</desc>
+                <path className="algeria-outline" d="M240.5 183.2 L202.9 206.9 L171.2 231.2 L155.8 236.7 L143.7 238 L143.5 230.1 L138.5 228.1 L131.6 224.5 L129 218.7 L92.1 191.6 L55.2 164.6 L14 134.6 L14.2 132.2 L14.2 131.3 L14.1 116.6 L31.8 107.5 L42.7 105.6 L51.7 102.3 L55.9 96.1 L68.7 91.1 L69.1 82 L75.5 80.9 L80.4 76.3 L94.8 74.2 L96.8 69.4 L93.9 66.8 L90.1 53.7 L89.5 46.1 L85.3 38.2 L95.8 31.4 L107.7 29.2 L114.6 24.1 L125.1 20.4 L143.7 18.1 L161.8 17.1 L167.3 19 L177.6 14.1 L189.3 14 L193.8 16.9 L201.3 16.1 L199.1 22.5 L200.8 34.3 L198.2 44.5 L191.5 51.5 L192.4 60.8 L201.4 68.2 L201.5 71.2 L208.2 76.2 L212.9 98.5 L216.4 109.4 L217 115.2 L215.1 125.3 L215.9 130.9 L214.5 137.7 L215.5 145.5 L211.1 150.7 L217.6 159.7 L218 165 L221.9 172 L227 169.7 L235.7 175.5 L240.5 183.2 Z" />
+                {regions.map((r) => {
+                  const [cx, cy] = regionPoints[r.name];
+                  return (
+                    <g className={`map-marker ${cls(r)} ${sel === r.name ? "selected" : ""}`} key={r.name}>
+                      <title>{`${r.name}: ${r.pct}% coverage, ${r.label}`}</title>
+                      <circle className="marker-halo" cx={cx} cy={cy} r="10" />
+                      <circle className="marker-ring" cx={cx} cy={cy} r="6" />
+                      <circle className="marker-core" cx={cx} cy={cy} r="3" />
+                    </g>
+                  );
+                })}
               </svg>
             </div>
             <div className="region-list">
@@ -53,7 +68,7 @@ export default function ManagerOverview() {
               ))}
             </div>
           </div>
-          <p className="muted tiny">Dashed boundaries are indicative. Select a region to inspect its coverage.</p>
+          <p className="muted tiny">Select a region to inspect its coverage. Markers show each region’s current status.</p>
         </section>
 
         <section className="panel">
