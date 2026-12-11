@@ -1,0 +1,195 @@
+/* Distribution approvals + Surplus & export.
+   Every class starts with "ap-" so nothing here can clash with portal.css. */
+
+.ap {
+  --ap-green: #365004;
+  --ap-lime: #8da432;
+  --ap-brown: #925e06;
+  --ap-ink: #1b2210;
+  --ap-text: #3d4334;
+  --ap-muted: #6b705f;
+  --ap-line: #e6e8d8;
+  --ap-soft: #f5f6ee;
+  --ap-head: #edf0de;
+  --ap-result: #eaefdd;
+  --ap-peach: #fde9c9;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: inherit;
+}
+
+/* Page heading (uses your PageHead component) */
+.ap .page-head { margin: 0 0 2px; }
+.ap .page-head .eyebrow {
+  margin: 0 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ap-brown);
+}
+.ap .page-head h1 {
+  margin: 0 0 6px;
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ap-ink);
+}
+.ap .page-head .muted { margin: 0; font-size: 13px; color: var(--ap-muted); }
+
+/* KPI cards */
+.ap-kpis { display: grid; gap: 10px; }
+.ap-kpis-3 { grid-template-columns: repeat(3, 1fr); }
+.ap-kpis-4 { grid-template-columns: repeat(4, 1fr); }
+.ap-kpi {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+  background: #fff;
+  border: 1px solid var(--ap-line);
+  border-radius: 10px;
+}
+.ap-kpi span { font-size: 11.5px; font-weight: 600; color: var(--ap-text); }
+.ap-kpi strong {
+  margin: 14px 0 10px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ap-green);
+}
+.ap-kpi small { font-size: 11px; color: var(--ap-muted); }
+
+/* White cards */
+.ap-card {
+  padding: 18px 18px 20px;
+  background: #fff;
+  border: 1px solid var(--ap-line);
+  border-radius: 10px;
+}
+.ap-card h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ap-ink);
+}
+.ap-subtitle { margin: -6px 0 8px; font-size: 14px; font-weight: 600; color: var(--ap-ink); }
+.ap-text { margin: 0 0 16px; max-width: 640px; font-size: 13px; line-height: 1.5; color: var(--ap-text); }
+
+/* Table */
+.ap-table-wrap { overflow-x: auto; }
+.ap-table {
+  width: 100%;
+  min-width: 620px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+.ap-table th {
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ap-text);
+  background: var(--ap-head);
+}
+.ap-table th:first-child { border-radius: 6px 0 0 6px; }
+.ap-table th:last-child { border-radius: 0 6px 6px 0; }
+.ap-table td {
+  padding: 15px 12px;
+  font-size: 12px;
+  color: var(--ap-text);
+  vertical-align: middle;
+}
+.ap-table tbody tr { cursor: pointer; outline: none; }
+.ap-table tbody tr:nth-child(odd) td { background: var(--ap-soft); }
+.ap-table tbody tr:hover td,
+.ap-table tbody tr:focus-visible td { background: #eef1e0; }
+.ap-table td:first-child { border-radius: 6px 0 0 6px; }
+.ap-table td:last-child { border-radius: 0 6px 6px 0; }
+.ap-strong { font-weight: 700; color: var(--ap-ink) !important; }
+
+.ap-table-transfers th:nth-child(1) { width: 11%; }
+.ap-table-transfers th:nth-child(2) { width: 17%; }
+.ap-table-transfers th:nth-child(3) { width: 17%; }
+.ap-table-transfers th:nth-child(4) { width: 14%; }
+.ap-table-transfers th:nth-child(5) { width: 22%; }
+.ap-table-transfers th:nth-child(6) { width: 19%; }
+
+.ap-table-exports th:nth-child(1) { width: 26%; }
+.ap-table-exports th:nth-child(2) { width: 26%; }
+.ap-table-exports th:nth-child(3) { width: 26%; }
+.ap-table-exports th:nth-child(4) { width: 22%; }
+
+/* Status pill */
+.ap-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #8a5a06;
+  background: var(--ap-peach);
+}
+
+/* Decision note */
+.ap-field { display: block; margin: 0 0 16px; max-width: 640px; }
+.ap-field span { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; color: var(--ap-ink); }
+.ap-field textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ap-ink);
+  background: #fff;
+  border: 1px solid var(--ap-line);
+  border-radius: 8px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ap-field textarea::placeholder { color: #8d9086; }
+.ap-field textarea:focus { outline: 2px solid var(--ap-lime); outline-offset: 1px; }
+
+/* Buttons */
+.ap-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ap-btn-dark { color: #fff; background: var(--ap-green); }
+.ap-btn-dark:hover { background: #2b4003; }
+.ap-btn-outline { color: var(--ap-green); background: #fff; border-color: var(--ap-line); }
+.ap-btn-outline:hover { background: var(--ap-soft); }
+
+/* Result panel (after a decision) */
+.ap-result {
+  padding: 22px 24px 24px;
+  background: var(--ap-result);
+  border-radius: 10px;
+}
+.ap-result h2 { margin: 0 0 12px; font-size: 22px; line-height: 1.2; font-weight: 500; color: var(--ap-green); }
+.ap-result p { margin: 0 0 14px; font-size: 13px; color: var(--ap-ink); }
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  .ap-kpis-4 { grid-template-columns: repeat(2, 1fr); }
+  .ap-kpis-3 { grid-template-columns: 1fr; }
+  .ap .page-head h1 { font-size: 30px; }
+}
+@media (max-width: 520px) {
+  .ap-kpis-4 { grid-template-columns: 1fr; }
+}
