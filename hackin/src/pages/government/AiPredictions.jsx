@@ -31,6 +31,15 @@ function getErrorMessage(body, status) {
   return `Prediction request failed (HTTP ${status}).`;
 }
 
+function formatCropImpact(tonnes) {
+  const value = Number(tonnes);
+  if (!Number.isFinite(value)) return "—";
+  if (value > 0 && value < 0.1) {
+    return `${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(value * 1000)} kg`;
+  }
+  return `${new Intl.NumberFormat("en", { maximumFractionDigits: 3 }).format(value)} t`;
+}
+
 export default function AiPredictions() {
   const [form, setForm] = useState(initialForm);
   const [result, setResult] = useState(null);
@@ -170,7 +179,7 @@ export default function AiPredictions() {
                   ["Potatoes", result.potatoes_tonnes],
                   ["Pulses", result.pulses_tonnes],
                 ].map(([crop, tonnes]) => (
-                  <div key={crop}><span>{crop}</span><strong>{tonnes} t</strong></div>
+                  <div key={crop}><span>{crop}</span><strong>{formatCropImpact(tonnes)}</strong></div>
                 ))}
               </div>
               <p className="muted ai-footnote">Impact estimates use fixed model assumptions and should be independently reviewed.</p>
