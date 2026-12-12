@@ -1,0 +1,32 @@
+.ai-predictions .page-head h1 { font-size: 34px; }
+.ai-notice { margin: 0 0 16px; padding: 16px 20px; background: #f5f6ec; }
+.ai-notice strong { color: #365203; }
+.ai-notice p { margin-top: 6px; color: #6b6b5e; font-size: 13px; line-height: 1.5; }
+.ai-layout { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(340px, 1.1fr); gap: 16px; align-items: start; }
+.ai-layout > .panel { margin-top: 0; }
+.ai-form h2, .ai-results h2 { margin-bottom: 4px; }
+.ai-form > label { margin-top: 8px; }
+.ai-form label span { color: #6b6b5e; font-weight: 400; }
+.ai-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.ai-fields label { min-width: 0; }
+.ai-submit { align-self: flex-start; margin-top: 5px; }
+.ai-results .muted { margin-top: 4px; }
+.ai-empty { min-height: 250px; display: grid; place-content: center; justify-items: center; gap: 12px; color: #6b6b5e; text-align: center; }
+.ai-empty span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e9efdc; color: #365203; font-size: 24px; }
+.ai-empty p { max-width: 290px; font-size: 13px; line-height: 1.5; }
+.ai-error { margin-top: 20px; padding: 12px 14px; border-radius: 8px; background: #fbe9d0; color: #7a3a12; font-size: 13px; line-height: 1.5; }
+.ai-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+.ai-metrics article { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 10px; background: #f5f6ec; }
+.ai-metrics article span, .ai-crops span { color: #6b6b5e; font-size: 12px; }
+.ai-metrics article strong { color: #365203; font-size: 25px; }
+.ai-results h3 { margin: 18px 0 10px; font-size: 16px; }
+.ai-crops { display: grid; gap: 8px; }
+.ai-crops div { display: flex; justify-content: space-between; padding: 12px 14px; border-radius: 8px; background: #e9efdc; }
+.ai-crops strong { color: #365203; }
+.ai-footnote { margin-top: 14px; font-size: 11px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .ai-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ai-fields, .ai-metrics { grid-template-columns: 1fr; }
+}

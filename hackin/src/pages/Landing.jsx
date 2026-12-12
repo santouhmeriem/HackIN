@@ -14,8 +14,11 @@ export default function Landing() {
       <Header landing />
       <main>
         <section className="hero">
-          <p className="pill">ALGERIA’S AGRICULTURAL NETWORK</p>
-          <h1>Better balance.<br />From farm to market.</h1>
+          <h1>
+            Better balance.
+            <br />
+            From farm to market.
+          </h1>
           <p className="lead">
             Mizan connects Algeria’s farmers, professional buyers and public managers
             to bring supply and demand into balance.
@@ -25,6 +28,7 @@ export default function Landing() {
             <Link to="/login" className="btn btn-outline">Log in →</Link>
           </div>
         </section>
+
         <section className="perspectives">
           <h2>One platform, three perspectives.</h2>
           <div className="perspective-grid">

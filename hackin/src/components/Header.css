@@ -1,0 +1,21 @@
+.header { display: flex; align-items: center; gap: 28px; padding: 24px 160px 0 40px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #3a5a0a; text-decoration: none; }
+.brand-logo { width: 34px; height: 34px; object-fit: contain; }
+
+.header-bar {
+  flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  height: 55px; padding: 0 10px; background: #faf5d9; border-radius: 999px;
+}
+.header-bar .btn, .header-bar button {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 18px;
+  font: inherit; font-size: 14px; font-weight: 600; color: #fff; background: #365203;
+  border: 0; border-radius: 999px; text-decoration: none; cursor: pointer;
+}
+
+@media (max-width: 1100px) { .header { padding: 20px 24px 0; } }
+@media (max-width: 800px) {
+  .header { gap: 12px; }
+  .brand span { display: none; }
+  .header-bar { height: 48px; }
+  .header-bar .btn, .header-bar button { padding: 0 12px; font-size: 13px; }
+}

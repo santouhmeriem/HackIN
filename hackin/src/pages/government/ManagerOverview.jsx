@@ -18,6 +18,7 @@ const regionPoints = {
 
 export default function ManagerOverview() {
   const [sel, setSel] = useState(null);
+  const [selectedStat, setSelectedStat] = useState(null);
   const region = regions.find((r) => r.name === sel);
   const hot = sel === "South";
 
@@ -34,7 +35,17 @@ export default function ManagerOverview() {
 
       <div className="stats s4">
         {stats.map(([l, v, n, i]) => (
-          <div className="panel stat" key={l}><small>{l} <span className="stat-ico">{i}</span></small><strong>{v}</strong><span className="muted">{n}</span></div>
+          <button
+            className={`panel stat stat-card ${selectedStat === l ? "selected" : ""}`}
+            type="button"
+            key={l}
+            aria-pressed={selectedStat === l}
+            onClick={() => setSelectedStat(selectedStat === l ? null : l)}
+          >
+            <small>{l} <span className="stat-ico">{i}</span></small>
+            <strong>{v}</strong>
+            <span className="muted">{n}</span>
+          </button>
         ))}
       </div>
 

@@ -50,6 +50,7 @@
   background: #fff;
   border: 1px solid var(--ap-line);
   border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .18);
 }
 .ap-kpi span { font-size: 11.5px; font-weight: 600; color: var(--ap-text); }
 .ap-kpi strong {
@@ -67,6 +68,7 @@
   background: #fff;
   border: 1px solid var(--ap-line);
   border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .18);
 }
 .ap-card h2 {
   margin: 0 0 14px;

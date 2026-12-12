@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Header from "../components/Header.jsx";
 import { WILAYAS } from "../data/wilayas.js";
+import "./Pages.css";
 
 export default function Register() {
   const { role } = useParams();
@@ -17,7 +18,7 @@ export default function Register() {
       <Header />
       <main className="page">
         <h1>Create your {role} account</h1>
-        <form className="box form" onSubmit={handleSubmit} key={role}>
+        <form className="box form register" onSubmit={handleSubmit} key={role}>
           <label>Full name
             <input name="full_name" placeholder="e.g. Amel Benali" required />
           </label>
@@ -37,7 +38,7 @@ export default function Register() {
           <label>Password
             <input name="password" type="password" placeholder="••••••••••••" minLength={8} required />
           </label>
-          <button type="submit" className="btn btn-gradient btn-block">Create account →</button>
+          <button type="submit" className="btn-gradient btn-block">Create account →</button>
           <p className="form-foot">Already have an account? <Link to="/login">Log in</Link></p>
         </form>
       </main>
