@@ -1,0 +1,50 @@
+.page { max-width: 1100px; margin: 0 auto; padding: 72px 24px 96px; text-align: center; color: #1f2a0c; }
+.page h1 { font-size: clamp(30px, 3.3vw, 46px); line-height: 1.1; font-weight: 700; margin: 0 0 24px; }
+.page h1 + .subtitle { margin-top: -14px; }
+.subtitle { font-size: 14px; color: #4a4f40; margin: 0 0 24px; }
+
+.box { background: #fff; border: 1px solid #e2e2da; border-radius: 16px; box-shadow: 0 2px 7px rgba(0, 0, 0, .18); }
+.form { display: flex; flex-direction: column; gap: 14px; width: 100%; margin: 0 auto; padding: 24px; text-align: left; }
+.form.register { max-width: 760px; }
+.form.login { max-width: 510px; }
+
+.form label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 700; }
+.form input, .form select {
+  height: 44px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 400;
+  color: #1f2a0c; background: #fff; border: 1px solid #e6e6de; border-radius: 8px;
+}
+.form input::placeholder { color: #8a8f80; }
+.form select {
+  appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23555' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.form select:invalid { color: #8a8f80; }
+.form input:focus-visible, .form select:focus-visible,
+.btn-gradient:focus-visible, .link-btn:focus-visible { outline: 2px solid #8fa832; outline-offset: 2px; }
+
+.link-btn { align-self: flex-start; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #365203; background: none; border: 0; cursor: pointer; }
+.form-foot { margin: 4px 0 0; font-size: 12px; color: #4a4f40; }
+.form-foot a { color: inherit; text-decoration: underline; }
+
+.btn-gradient {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 20px; font: inherit; font-size: 14px; font-weight: 600; color: #fff;
+  background: linear-gradient(90deg, #365203 0%, #93a834 100%);
+  border: 0; border-radius: 8px; text-decoration: none; cursor: pointer;
+}
+.btn-block { width: 100%; }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 13px; border-radius: 6px; }
+
+.roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 850px; margin: 36px auto 0; text-align: left; }
+.role-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px 24px; }
+.role-card h2 { margin: 0; font-size: 24px; font-weight: 700; }
+.role-card p { margin: 0 0 10px; max-width: 320px; font-size: 13px; line-height: 1.45; color: #55594a; }
+.manager { margin-top: 36px; font-size: 13px; color: #4a4f40; }
+.manager p { margin: 0 0 20px; }
+
+@media (max-width: 800px) {
+  .page { padding-top: 48px; }
+  .roles { grid-template-columns: 1fr; }
+  .form { padding: 18px; }
+}

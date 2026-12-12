@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Header from "../components/Header.jsx";
+import "./Pages.css";
 
 export default function Login() {
   function handleSubmit(e) {
@@ -9,7 +10,7 @@ export default function Login() {
 
   return (
     <>
-      <Header showLogin={false} />
+      <Header />
       <main className="page">
         <h1>Log in to Mizan</h1>
         <p className="subtitle">You’ll be taken to the workspace assigned to your account.</p>
@@ -21,7 +22,7 @@ export default function Login() {
             <input name="password" type="password" placeholder="••••••••••••" required />
           </label>
           <button type="button" className="link-btn">Forgot password?</button>
-          <button type="submit" className="btn btn-gradient btn-block">Log in</button>
+          <button type="submit" className="btn-gradient btn-block">Log in</button>
           <p className="form-foot">New to Mizan? <Link to="/get-started">Create a farmer or buyer account.</Link></p>
         </form>
       </main>

@@ -1,27 +1,31 @@
 /*src/portal.css*/
-.portal { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-.side { background: #faf6d9; border-right: 1px solid #ece6b8; padding: 22px 14px; }
-.side .brand { margin-bottom: 26px; padding-left: 4px; }
+.portal { display: grid; grid-template-columns: 171px minmax(0, 1fr); min-height: 100vh; }
+.side { background: #faf6d9; border: 1px solid #ece6b8; border-radius: 0 9px 9px 0; padding: 18px 12px; }
+.side .brand { margin-bottom: 24px; padding-left: 0; gap: 8px; font-size: 20px; }
+.side .brand-logo { width: 28px; height: 28px; }
+.side .brand-logo img { width: 28px; height: 28px; }
 .eyebrow { color: #8a4b08; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
-.side .eyebrow { margin-bottom: 10px; padding-left: 4px; }
+.side .eyebrow { margin-bottom: 8px; padding-left: 0; font-size: 9px; }
 .nav { display: flex; flex-direction: column; gap: 6px; }
-.nav a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; font-size: 14px; color: #3d4530; }
+.nav a { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 7px; font-size: 10px; color: #3d4530; }
 .nav a.active { background: #e9efdc; color: #365203; font-weight: 600; }
-.ico { width: 16px; text-align: center; }
-.account { margin-top: 26px; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 10px; background: rgba(255,255,255,.6); }
-.account small { color: #6b6b5e; font-size: 12px; }
+.ico { width: 14px; text-align: center; }
+.account { margin-top: 18px; display: flex; flex-direction: column; gap: 5px; padding: 9px; border-radius: 9px; background: rgba(255,255,255,.6); font-size: 10px; }
+.account small { color: #6b6b5e; font-size: 9px; }
 
 .main { background: #fff; min-width: 0; }
-.topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; border-bottom: 1px solid #ece9dc; font-size: 13px; color: #555; }
-.crumb b { color: #365203; }
-.btn-sm { height: 36px; padding: 0 14px; }
-.content { padding: 28px 32px 48px; }
+.topbar { height: 42px; display: flex; align-items: center; justify-content: flex-end; margin: 40px 65px 0 25px; padding: 0 46px; background: #faf6d9; border: 0; border-radius: 999px; }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.topbar .btn { height: 32px; min-width: 46px; padding: 0 14px; border: 0; border-radius: 999px; background: #365203; color: #fff; font: 600 11px Inter, sans-serif; }
+.topbar .notification-button { width: 46px; padding: 0; }
+.notification-button svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.content { padding: 88px 21px 36px; }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
 .page-head h1 { font-size: 40px; margin: 8px 0 6px; }
 .muted { color: #6b6b5e; font-size: 14px; }
 
-.panel { background: #fff; border: 1px solid #e3e3d3; border-radius: 14px; padding: 24px; margin-top: 16px; }
+.panel { background: #fff; border: 1px solid #e3e3d3; border-radius: 14px; padding: 24px; margin-top: 16px; box-shadow: 0 2px 7px rgba(0, 0, 0, .18); }
 .panel h2 { font-size: 22px; margin-bottom: 16px; }
 .stats { display: grid; gap: 16px; margin-top: 0; }
 .s4 { grid-template-columns: repeat(4, 1fr); }
@@ -44,6 +48,8 @@
 
 .fform, .filters { display: flex; flex-direction: column; gap: 16px; }
 .fform h2 { margin-bottom: 0; }
+.add-product-form { color: #fff; background: linear-gradient(rgba(28, 37, 2, .8), rgba(28, 37, 2, .8)), url("/produce-pesticide-bg.jpg") center / cover no-repeat; }
+.add-product-form h2 { color: #fff; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .fform label, .field, .filters label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; margin-top: 4px; }
 .fform input, .fform select, .field input, .filters input, .filters select {
@@ -68,9 +74,35 @@
 .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .timeline div { display: flex; flex-direction: column; gap: 8px; background: #e9efdc; border-radius: 8px; padding: 14px; font-size: 13px; }
 
+.farmer-overview .page-head { margin-bottom: 15px; }
+.farmer-overview .page-head h1 { margin: 6px 0 4px; font-size: 30px; line-height: 1.15; }
+.farmer-overview .page-head .eyebrow { font-size: 9px; }
+.farmer-overview .page-head .muted { font-size: 11px; }
+.farmer-overview .stats { gap: 10px; }
+.farmer-overview .farmer-stat { min-height: 104px; gap: 12px; padding: 14px; border: 1px solid #e8e8e8; border-radius: 11px; box-shadow: 0 2px 7px rgba(0, 0, 0, .18); }
+.farmer-overview .farmer-stat small { font-size: 9px; }
+.farmer-overview .farmer-stat strong { font-size: 22px; line-height: 1; }
+.farmer-overview .farmer-stat .muted { font-size: 9px; }
+.farmer-overview .farmer-stat-1 { background: #365203; color: #fff; }
+.farmer-overview .farmer-stat-1 strong, .farmer-overview .farmer-stat-1 .muted { color: #fff; }
+.farmer-overview .farmer-stat-4 { background: #fffbc9; }
+.farmer-overview > .panel { margin-top: 12px; padding: 14px 14px 13px; border: 1px solid #e8e8e8; border-radius: 12px; box-shadow: 0 2px 7px rgba(0, 0, 0, .18); }
+.farmer-overview > .stats + .panel { margin-top: 18px; }
+.farmer-overview > .panel h2 { margin-bottom: 10px; font-size: 17px; }
+.farmer-overview .tbl { font-size: 9px; }
+.farmer-overview .tbl th { padding: 8px; background: #eff0e9; }
+.farmer-overview .tbl { border-spacing: 0 6px; }
+.farmer-overview .tbl td { padding: 9px 8px; }
+.farmer-overview .tbl tbody tr td { background: #f1f2ef; }
+.farmer-overview .pill { padding: 4px 7px; font-size: 8px; }
+.farmer-overview > .panel p { margin-bottom: 10px; font-size: 10px; }
+.farmer-overview > .panel .btn { height: 32px; padding: 0 12px; font-size: 10px; }
+
 @media (max-width: 900px) {
   .portal { grid-template-columns: 1fr; }
   .s4, .s3, .split, .grid2, .timeline { grid-template-columns: 1fr; }
   .filters { flex-direction: column; align-items: stretch; }
   .panel { overflow-x: auto; }
+  .topbar { margin: 20px 20px 0; padding: 0 16px; }
+  .content { padding: 48px 20px 32px; }
 }

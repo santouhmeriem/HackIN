@@ -12,7 +12,7 @@ export default function AddProduct() {
   return (
     <>
       <PageHead eyebrow="Product listings" title="Add a product" subtitle="Publish available stock for professional buyers to find and request." />
-      <form className="panel fform" onSubmit={handleSubmit}>
+      <form className="panel fform add-product-form" onSubmit={handleSubmit}>
         <h2>Product and harvest</h2>
         <div className="grid2">
           <label>Product name<input name="product" placeholder="e.g. Spunta potatoes" required /></label>

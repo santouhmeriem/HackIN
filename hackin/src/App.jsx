@@ -16,6 +16,7 @@ import ManagerOverview from "./pages/government/ManagerOverview.jsx";
 import Distribution from "./pages/government/Distribution.jsx";
 import Surplus from "./pages/government/Surplus.jsx";
 import Seasons from "./pages/government/Seasons.jsx";
+import AiPredictions from "./pages/government/AiPredictions.jsx";
 import "./portal.css";
 
 export default function App() {
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="distribution" element={<Distribution />} />
         <Route path="surplus" element={<Surplus />} />
         <Route path="seasons" element={<Seasons />} />
+        <Route path="ai-predictions" element={<AiPredictions />} />
       </Route>
     </Routes>
   );

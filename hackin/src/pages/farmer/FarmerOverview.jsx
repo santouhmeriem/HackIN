@@ -11,12 +11,11 @@ const stats = [
 
 export default function FarmerOverview() {
   return (
-    <>
-      <PageHead eyebrow="Farmer workspace" title="Your farm at a glance" subtitle="Mitidja Farm · Blida · Autumn 2025"
-        action={<Link to="/farmer/add-product" className="btn btn-dark">+ Add product</Link>} />
+    <div className="farmer-overview">
+      <PageHead eyebrow="Farmer workspace" title="Your farm at a glance" subtitle="Mitidja Farm · Blida · Autumn 2025" />
       <div className="stats s4">
-        {stats.map(([l, v, n]) => (
-          <div className="panel stat" key={l}><small>{l}</small><strong>{v}</strong><span className="muted">{n}</span></div>
+        {stats.map(([l, v, n], index) => (
+          <div className={`panel stat farmer-stat farmer-stat-${index + 1}`} key={l}><small>{l}</small><strong>{v}</strong><span className="muted">{n}</span></div>
         ))}
       </div>
       <section className="panel">
@@ -38,6 +37,6 @@ export default function FarmerOverview() {
         <p className="muted">Atlas Foods requested 4 t of potatoes for delivery to Algiers on 22 October.</p>
         <Link to="/farmer/orders" className="btn btn-outline">Manage orders →</Link>
       </section>
-    </>
+    </div>
   );
 }

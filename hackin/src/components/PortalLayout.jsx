@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import PortalHeader from "./PortalHeader.jsx";
 
 const NAV = {
   farmer: {
@@ -31,13 +32,7 @@ export default function PortalLayout({ role }) {
         <div className="account"><small>⌂ {nav.account[0]}</small><strong>{nav.account[1]}</strong></div>
       </aside>
       <div className="main">
-        <div className="topbar">
-          <span className="crumb">Workspace / <b>{current ? current[1] : "Overview"}</b></span>
-          <div className="header-actions">
-            <button className="btn btn-outline btn-sm">EN / العربية</button>
-            <button className="btn btn-outline btn-sm" aria-label="Notifications">🔔</button>
-          </div>
-        </div>
+        <PortalHeader />
         <div className="content"><Outlet /></div>
       </div>
     </div>
